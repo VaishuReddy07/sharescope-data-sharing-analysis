@@ -1,80 +1,69 @@
-# ShareScope - Market & Competitive Analysis of Cloud Data Sharing Methods
+# ShareScope
 
-ShareScope compares five ways to share data with customers and partners, benchmarks how Snowflake,
-Databricks, AWS and Google Cloud package their sharing and clean room offers, and turns the result
-into a decision matrix and a 10-slide recommendation deck.
+A comparison of the main ways companies share data with customers and partners, and which one to pick for which situation.
 
-| Method | Example products |
-|---|---|
-| Cloud connectors | Fivetran, Airbyte, JDBC/ODBC, REST APIs |
-| Snowflake Secure Data Sharing | Shares, private listings, Cross-Cloud Auto-Fulfillment |
-| Databricks Delta Sharing | Databricks-to-Databricks and open sharing |
-| Data clean rooms | Snowflake DCR, Databricks Clean Rooms, AWS Clean Rooms, BigQuery DCR |
-| Bucket-to-bucket file sharing | S3 cross-account, GCS, Azure Blob |
+I started this because "how should we share this data?" usually gets answered with whatever the team already uses. I wanted a more honest answer, so I compared five methods side by side:
 
-Each method is scored 1-5 (5 = better) on **security, latency, cost, cross-cloud reach and setup effort**.
+- cloud connectors (Fivetran, Airbyte, JDBC/ODBC, REST APIs)
+- Snowflake Secure Data Sharing
+- Databricks Delta Sharing
+- data clean rooms (Snowflake, Databricks, AWS and Google Cloud all have one now)
+- plain bucket-to-bucket file sharing (S3, GCS, Azure Blob)
 
-## Results
+Each one gets a score from 1 to 5 on security, latency, cost, cross-cloud reach and setup effort. A 5 is always the good end, so for cost it means cheap and for setup it means easy. I also read through how Snowflake, Databricks, AWS and Google Cloud package their sharing and clean room products, since that changes what you actually pay and who can receive the data.
 
-| Customer need | Recommended method | Fit (of 5) |
-|---|---|---|
-| Live access - recipient on the same platform | Snowflake Secure Data Sharing | 4.75 |
-| Live access - recipient on another cloud or tool | Databricks Delta Sharing | 4.30 |
-| Privacy-safe joins on customer data | Data clean rooms | 3.65 |
-| Bulk or periodic delivery | Databricks Delta Sharing | 4.20 |
+## What I found
 
-Overall ranking with the global weights: Snowflake Sharing 4.50, Delta Sharing 4.15,
-connectors 3.15, clean rooms 3.05, bucket files 2.80.
+There isn't one winner. It depends on what the customer needs:
 
-## Outputs (`outputs/`)
+- If the customer is on the same platform and wants live data, Snowflake Secure Data Sharing fits best (4.75 out of 5).
+- If the customer is on another cloud or uses other tools, Delta Sharing comes out ahead (4.30) because it's an open protocol.
+- If two companies want to compare customer lists without handing over personal data, a clean room is the only real option (3.65).
+- For large monthly or one-off deliveries, Delta Sharing again (4.20), with connectors and files close behind.
 
-| File | What it is |
-|---|---|
-| `ShareScope_Decision_Matrix.xlsx` | Live Excel model: edit weights or scores and every score, rank and recommendation recalculates |
-| `ShareScope_Recommendation_Deck.pptx` | 10-slide deck for decision-makers |
-| `method_ranking.csv`, `decision_matrix.csv`, `recommendations.csv` | Flat results |
-| `analysis.json` | Everything the deck is built from |
+On overall score, Snowflake Sharing came first (4.50) and Delta Sharing second (4.15). Bucket files came last (2.80), mostly because the data leaves your control once it's copied.
 
-## Project layout
+These scores are my own judgement based on the vendors' documentation (checked in December 2026), so treat them as a starting point. The Excel file lets you change any weight or score and see how the answer moves.
+
+## What's in the repo
 
 ```
-data/            criteria.csv, methods.csv, needs.csv, vendors.csv  (the only inputs)
-src/sharescope/  scoring.py (validation + scoring), workbook.py (Excel), cli.py
-deck/            build_deck.js (pptxgenjs), apply_theme.js
-tests/           unit tests + Excel-vs-Python consistency test
+data/            the inputs: criteria and weights, method scores, customer needs, vendor notes
+src/sharescope/  scoring and input checks (scoring.py), the Excel builder (workbook.py), the CLI (cli.py)
+deck/            the script that builds the slide deck
+tests/           unit tests, plus a check that Excel and Python give the same answers
+outputs/         the finished Excel matrix, the 10-slide deck and the CSV results
 ```
 
-## Run it
+The two files most people will want are `outputs/ShareScope_Decision_Matrix.xlsx` and `outputs/ShareScope_Recommendation_Deck.pptx`.
 
-Requirements: Python 3.10+, Node 18+. LibreOffice is optional (used only by the test that
-recalculates the workbook and checks Excel matches Python).
+## Running it
+
+You need Python 3.10 or newer and Node 18 or newer. LibreOffice is optional; one test uses it to recalculate the workbook.
 
 ```bash
-make install   # pip install -e ".[dev]" and npm install
-make test      # 9 tests
-make deck      # scores -> outputs/*.csv, .xlsx, analysis.json -> .pptx
+make install   # installs the Python package and pptxgenjs
+make test
+make deck      # rebuilds the CSVs, the Excel file and the deck
 ```
 
 Without make:
 
 ```bash
-pip install -e ".[dev]" && npm install
+pip install -e ".[dev]"
+npm install
 python -m sharescope.cli --data data --out outputs
 node deck/build_deck.js
 ```
 
-## How scoring works
+## How the scoring works
 
-* `overall score = sum(criterion score x global weight)` (weights in `criteria.csv`, sum to 1).
-* Each customer need has its own weights and a **required capability** (`live_access`,
-  `privacy_safe_join`, `bulk_delivery`). A method without that capability scores 0 for the need.
-* The recommended method is the highest fit score; the Excel sheet uses the same formulas
-  (`SUMPRODUCT`, `INDEX/MATCH`) and a test checks both give the same answer.
-* Inputs are validated on load: weights must sum to 1, scores must be 1-5, flags 0/1.
+The overall score is each criterion's score times its weight, added up. The weights are in `data/criteria.csv` and have to add up to 1.
+
+Each customer need has its own weights and one capability it can't do without (live access, privacy-safe joins or bulk delivery). A method that doesn't have that capability gets 0 for that need. The recommendation is simply the highest score that's left.
+
+The Excel sheet uses the same logic with normal formulas (SUMPRODUCT, INDEX/MATCH), and a test makes sure both give the same results. If the input files have a mistake, like weights that don't add up or a score of 7, the script stops and says what's wrong instead of producing a wrong answer.
 
 ## Sources
 
-Scores are analyst judgements based on vendor documentation (checked December 2026):
-Snowflake Data Clean Rooms and auto-fulfillment docs, Databricks Delta Sharing and Clean Rooms docs,
-AWS Clean Rooms pricing, Google BigQuery data clean rooms docs. Links are in `data/vendors.csv`
-and on the workbook's Vendor Benchmark sheet. Re-check pricing pages before quoting numbers.
+Snowflake Data Clean Rooms and auto-fulfilment docs, Databricks Delta Sharing and Clean Rooms docs, the AWS Clean Rooms pricing page and Google's BigQuery data clean rooms docs. The links are in `data/vendors.csv` and on the Vendor Benchmark sheet. Prices change, so check them again before quoting anyone.
