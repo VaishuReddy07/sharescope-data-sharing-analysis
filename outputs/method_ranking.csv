@@ -1,0 +1,6 @@
+rank,method_id,method,security,latency,cost,cross_cloud,setup,weighted_score
+1,snowflake_sds,Snowflake Secure Data Sharing,5,5,4,3,5,4.5
+2,delta_sharing,Databricks Delta Sharing,4,4,4,5,4,4.15
+3,connectors,Cloud connectors (API / JDBC / ELT),3,3,3,4,3,3.15
+4,clean_room,Data clean rooms,5,2,2,3,2,3.05
+5,bucket_files,Bucket-to-bucket file sharing,2,2,3,4,4,2.8

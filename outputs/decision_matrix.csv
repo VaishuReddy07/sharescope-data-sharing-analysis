@@ -1,0 +1,5 @@
+need_id,customer_need,connectors,snowflake_sds,delta_sharing,clean_room,bucket_files
+live_same_platform,Live access - recipient on the same platform,3.05,4.75,4.05,0.0,0.0
+live_cross_platform,Live access - recipient on another cloud or tool,3.3,4.25,4.3,0.0,0.0
+privacy_safe_join,Privacy-safe joins on customer data,0.0,0.0,0.0,3.65,0.0
+bulk_delivery,Bulk or periodic delivery,3.2,0.0,4.2,0.0,3.15

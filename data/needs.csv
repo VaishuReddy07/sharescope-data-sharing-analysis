@@ -1,0 +1,5 @@
+need_id,customer_need,required_capability,security,latency,cost,cross_cloud,setup,example
+live_same_platform,Live access - recipient on the same platform,live_access,0.30,0.30,0.15,0.05,0.20,"Retail partner on Snowflake needs today's sell-through without a pipeline"
+live_cross_platform,Live access - recipient on another cloud or tool,live_access,0.25,0.20,0.15,0.30,0.10,"Analytics vendor on GCP reads the provider's tables from Spark"
+privacy_safe_join,Privacy-safe joins on customer data,privacy_safe_join,0.50,0.05,0.15,0.15,0.15,"Airline and hotel chain measure customer overlap without exchanging emails"
+bulk_delivery,Bulk or periodic delivery,bulk_delivery,0.20,0.05,0.35,0.20,0.20,"Monthly 2 TB historical extract for a regulator or data-science partner"

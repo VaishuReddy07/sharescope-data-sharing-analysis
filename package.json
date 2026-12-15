@@ -1,0 +1,8 @@
+{
+  "name": "sharescope-deck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the ShareScope recommendation deck from outputs/analysis.json",
+  "scripts": { "deck": "node deck/build_deck.js" },
+  "dependencies": { "pptxgenjs": "^3.12.0" }
+}

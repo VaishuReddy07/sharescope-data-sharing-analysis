@@ -1,0 +1,5 @@
+need_id,customer_need,recommended_method,fit_score,runner_up,runner_up_score
+live_same_platform,Live access - recipient on the same platform,Snowflake Secure Data Sharing,4.75,Databricks Delta Sharing,4.05
+live_cross_platform,Live access - recipient on another cloud or tool,Databricks Delta Sharing,4.3,Snowflake Secure Data Sharing,4.25
+privacy_safe_join,Privacy-safe joins on customer data,Data clean rooms,3.65,-,0.0
+bulk_delivery,Bulk or periodic delivery,Databricks Delta Sharing,4.2,Cloud connectors (API / JDBC / ELT),3.2

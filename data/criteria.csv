@@ -1,0 +1,6 @@
+criterion_id,criterion,weight,higher_is_better_means
+security,Security & governance,0.30,"Data never leaves the provider's control; fine-grained access, revocation and audit"
+latency,Data freshness / latency,0.20,"Consumer sees changes live or within minutes instead of after a batch window"
+cost,Total cost to serve,0.20,"Low storage duplication, compute and egress cost for the provider"
+cross_cloud,Cross-cloud & cross-platform reach,0.15,"Recipients on other clouds, regions or non-native tools can consume the data"
+setup,Setup & operating effort,0.15,"Fast to onboard a new recipient and little pipeline code to maintain"
