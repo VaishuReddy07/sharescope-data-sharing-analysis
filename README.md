@@ -24,7 +24,7 @@ The finished files are in `outputs/`. Most people will only want two of them: `S
 
 ## Running it
 
-You need Python 3.10 or newer and Node 18 or newer. LibreOffice is optional and only used by one test that recalculates the workbook.
+You need Python 3.10 or newer and Node 18 or newer. LibreOffice is optional. If it's installed, the build uses it to save the formula results inside the workbook, and one test uses it to check them.
 
 ```bash
 make install

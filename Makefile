@@ -11,9 +11,12 @@ test:
 # re-saved once with LibreOffice. Otherwise viewers that don't recalculate show blank cells.
 build:
 	python -m sharescope.cli --data data --out outputs
-	soffice --headless --convert-to xlsx --outdir outputs/recalc outputs/ShareScope_Decision_Matrix.xlsx
-	mv outputs/recalc/ShareScope_Decision_Matrix.xlsx outputs/
-	rmdir outputs/recalc
+	@if command -v soffice >/dev/null; then \
+		soffice --headless --convert-to xlsx --outdir outputs/recalc outputs/ShareScope_Decision_Matrix.xlsx && \
+		mv outputs/recalc/ShareScope_Decision_Matrix.xlsx outputs/ && rmdir outputs/recalc; \
+	else \
+		echo "LibreOffice not found: the workbook will calculate when opened in Excel"; \
+	fi
 
 deck: build
 	node deck/build_deck.js outputs/analysis.json outputs/ShareScope_Recommendation_Deck.pptx
