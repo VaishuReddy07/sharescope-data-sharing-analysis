@@ -1,7 +1,6 @@
 """The Excel formulas must give the same answers as the Python model."""
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -10,17 +9,18 @@ from openpyxl import load_workbook
 from sharescope.cli import run
 
 ROOT = Path(__file__).resolve().parents[1]
-RECALC = Path("/mnt/skills/public/xlsx/scripts/recalc.py")
 
 
 def _recalculate(path: Path) -> bool:
-    """Recalculate with LibreOffice when it is available; return False if not."""
-    if shutil.which("soffice") is None and shutil.which("libreoffice") is None:
+    """Open and re-save the workbook with LibreOffice so the formulas get calculated.
+
+    openpyxl writes formulas but not their results, so without this step every
+    formula cell reads back as empty. Returns False if LibreOffice isn't installed.
+    """
+    soffice = shutil.which("soffice") or shutil.which("libreoffice")
+    if soffice is None:
         return False
-    if RECALC.exists():
-        subprocess.run([sys.executable, str(RECALC), str(path)], check=True, capture_output=True)
-        return True
-    subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir",
+    subprocess.run([soffice, "--headless", "--convert-to", "xlsx", "--outdir",
                     str(path.parent / "recalc"), str(path)], check=True, capture_output=True)
     shutil.move(path.parent / "recalc" / path.name, path)
     return True
