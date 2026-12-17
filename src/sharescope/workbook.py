@@ -195,6 +195,8 @@ def _vendors(wb: Workbook, inputs: Inputs) -> None:
 
 def build_workbook(inputs: Inputs, path: str | Path) -> Path:
     wb = Workbook()
+    wb.properties.creator = "Vaishnavi Putta"
+    wb.properties.title = "ShareScope decision matrix"
     _readme(wb)
     _criteria(wb, inputs)
     _methods(wb, inputs)

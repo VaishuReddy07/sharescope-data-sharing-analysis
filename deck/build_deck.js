@@ -33,7 +33,8 @@ const CRIT_LABEL = { security: "Security", latency: "Latency", cost: "Cost", cro
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
 pres.title = "ShareScope - Cloud data sharing recommendation";
-pres.author = "ShareScope";
+pres.subject = "Market and competitive analysis of cloud data sharing methods";
+pres.author = "Vaishnavi Putta";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 
